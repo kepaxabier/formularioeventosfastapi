@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inscripción al evento{% endblock %}
+
+{% block contenido %}
+<h1>Inscripción al evento</h1>
+
+{% if exito %}
+<p role="status"><strong>{{ exito }}</strong></p>
+{% endif %}
+
+{% if error %}
+<p role="alert"><strong>{{ error }}</strong></p>
+{% endif %}
+
+{% if errores %}
+<ul role="alert">
+    {% for e in errores %}
+    <li>{{ e }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="/registrar">
+    <p>
+        <label for="telefono">Teléfono:</label>
+        <input type="tel" id="telefono" name="telefono" maxlength="15" value="{{ valores.get('telefono', '') }}" required>
+    </p>
+    <p>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" maxlength="255" value="{{ valores.get('nombre', '') }}" required>
+    </p>
+    <p>
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido" maxlength="255" value="{{ valores.get('apellido', '') }}" required>
+    </p>
+    <p>
+        <button type="submit">Apuntarme</button>
+    </p>
+</form>
+{% endblock %}
